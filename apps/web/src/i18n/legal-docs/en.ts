@@ -2,7 +2,7 @@ import type { LegalDocs } from './types';
 
 const en: LegalDocs = {
   terms: {
-    version: 'Version in force as of 24 November 2026',
+    version: 'Version in force as of 2 December 2026',
     intro: [
       'These general terms and conditions of sale (the “Terms”) apply to every order placed on the website {site} (the “Shop”), operated under the brand {brand}.',
     ],
@@ -143,6 +143,7 @@ const en: LegalDocs = {
         list: [
           'Order tracking: the shop does not create customer accounts; the reference entered on the “Track my order” page is only used to show the order status, without name, address or amount.',
           'Order: name, email address, phone number, delivery address, items ordered, amounts, shipping and payment methods, order reference and tracking history.',
+          'Optional question “How did you hear about us?”: the answer chosen at checkout (for example Facebook or a recommendation from someone you know), only if you answer it.',
           'Bank transfer payment: the proof of transfer you upload (PDF receipt or image), which may show the account holder’s name and bank account details.',
           'Card payment: the card is entered at Mollie; we only receive the payment result and a transaction reference, never the card number.',
           'Contacts with customer service: messages sent by email or WhatsApp and their content.',
@@ -156,6 +157,7 @@ const en: LegalDocs = {
           'Keeping accounts and supporting documents: compliance with a legal obligation (Article 6(1)(c)).',
           'Securing the website and its administration (limiting login attempts, preventing fraud and fake proofs of payment), establishing and defending our rights: legitimate interest (Article 6(1)(f)).',
           'Answering your messages: pre-contractual steps or performance of the contract when the message concerns an order, legitimate interest otherwise.',
+          'Knowing which channels and advertisements bring visits and orders (optional answer to “How did you hear about us?”, anonymous count of visits coming from our advertisements): legitimate interest (Article 6(1)(f)).',
         ],
         after: [
           'We do not send newsletters or advertising emails, and we do not sell or rent your data. Data marked as mandatory are necessary to conclude the contract; without them, the order cannot be processed.',
@@ -214,6 +216,7 @@ const en: LegalDocs = {
         ],
         after: [
           'During checkout, the information entered is kept in the browser’s session storage, which is cleared when the tab is closed or once the order is placed. Page loading speed is measured anonymously by Vercel Speed Insights, without cookies.',
+          'When you arrive on the site through one of our advertisements, the page address identifies that advertisement (utm_* parameters): the visit is counted anonymously, per day and per advertisement, without cookies, without your IP address and without any identifier.',
         ],
       },
       {

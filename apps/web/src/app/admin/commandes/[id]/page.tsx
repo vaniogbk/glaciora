@@ -3,6 +3,7 @@
 import { useParams } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { countryName } from '@glaciora/shared/countries';
+import { HEARD_FROM_ADMIN_LABELS, type HeardFrom } from '@glaciora/shared/marketing';
 import { formatPrice } from '@glaciora/shared/money';
 import { ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS, type OrderStatus } from '@glaciora/shared/order';
 import { errorMessage, useAdminData } from '@/components/admin/useAdminData';
@@ -49,6 +50,7 @@ interface AdminOrder {
     totalCents: number;
     shippingRateName: string;
     customerNote: string | null;
+    heardFrom: HeardFrom | null;
     adminNote: string | null;
     trackingCarrier: string | null;
     trackingNumber: string | null;
@@ -256,6 +258,7 @@ export default function AdminOrderPage() {
             <a href={`mailto:${order.email}`} className="text-deep underline">{order.email}</a>
           </address>
           <p className="mt-3 text-muted">Livraison : {order.shippingRateName}</p>
+          <p className="mt-1 text-muted">Nous a connus par : {order.heardFrom ? HEARD_FROM_ADMIN_LABELS[order.heardFrom] : 'non précisé'}</p>
           {order.customerNote && <p className="mt-3 rounded-md bg-snow p-3">Note client : {order.customerNote}</p>}
         </section>
       </div>

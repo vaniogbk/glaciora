@@ -11,3 +11,5 @@ export * from './schemas';
 export * from './legal';
 export * from './packs';
 export * from './promotions';
+export * from './utm';
+export * from './marketing';

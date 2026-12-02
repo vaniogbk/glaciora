@@ -2,7 +2,7 @@ import type { LegalDocs } from './types';
 
 const pl: LegalDocs = {
   terms: {
-    version: 'Wersja obowiązująca od 24 listopada 2026 r.',
+    version: 'Wersja obowiązująca od 2 grudnia 2026 r.',
     intro: [
       'Niniejsze ogólne warunki sprzedaży („Warunki”) mają zastosowanie do każdego zamówienia złożonego w serwisie {site} („Sklep”), prowadzonym pod marką {brand}.',
     ],
@@ -143,6 +143,7 @@ const pl: LegalDocs = {
         list: [
           'Śledzenie zamówienia: sklep nie zakłada kont klientów; numer wpisany na stronie „Śledź zamówienie” służy wyłącznie do wyświetlenia stanu zamówienia, bez imienia i nazwiska, adresu ani kwot.',
           'Zamówienie: imię i nazwisko, adres e-mail, numer telefonu, adres dostawy, zamówione towary, kwoty, sposób dostawy i płatności, numer zamówienia i historia jego realizacji.',
+          'Nieobowiązkowe pytanie „Skąd o nas wiesz?”: odpowiedź wybrana przy składaniu zamówienia (na przykład Facebook lub polecenie znajomego), wyłącznie jeśli jej udzielisz.',
           'Płatność przelewem: przesłane przez Ciebie potwierdzenie przelewu (PDF lub obraz), które może zawierać imię i nazwisko posiadacza oraz dane rachunku bankowego.',
           'Płatność kartą: dane karty wprowadzasz u Mollie; otrzymujemy wyłącznie wynik płatności i identyfikator transakcji, nigdy numer karty.',
           'Kontakt z obsługą klienta: wiadomości wysyłane e-mailem lub przez WhatsApp i ich treść.',
@@ -156,6 +157,7 @@ const pl: LegalDocs = {
           'Prowadzenie rachunkowości i przechowywanie dokumentów: wypełnienie obowiązku prawnego (art. 6 ust. 1 lit. c RODO).',
           'Zabezpieczenie serwisu i jego administracji (ograniczenie prób logowania, zapobieganie oszustwom i fałszywym potwierdzeniom płatności), ustalenie i obrona roszczeń: prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).',
           'Odpowiadanie na wiadomości: działania przed zawarciem umowy lub wykonanie umowy, gdy wiadomość dotyczy zamówienia, w pozostałych przypadkach prawnie uzasadniony interes.',
+          'Ustalanie, które kanały i reklamy przynoszą odwiedziny i zamówienia (nieobowiązkowa odpowiedź na pytanie „Skąd o nas wiesz?”, anonimowe liczenie odwiedzin z naszych reklam): prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).',
         ],
         after: [
           'Nie wysyłamy newslettera ani reklam e-mailem i nie sprzedajemy ani nie wynajmujemy Twoich danych. Dane oznaczone jako obowiązkowe są niezbędne do zawarcia umowy; bez nich zamówienie nie może zostać zrealizowane.',
@@ -214,6 +216,7 @@ const pl: LegalDocs = {
         ],
         after: [
           'Podczas składania zamówienia wprowadzone dane są przechowywane w pamięci sesji przeglądarki, która jest czyszczona po zamknięciu karty lub po złożeniu zamówienia. Szybkość wczytywania stron jest mierzona anonimowo przez Vercel Speed Insights, bez plików cookie.',
+          'Gdy trafiasz na stronę z jednej z naszych reklam, adres strony wskazuje tę reklamę (parametry utm_*): odwiedziny są liczone anonimowo, dziennie i dla każdej reklamy, bez plików cookie, bez adresu IP i bez żadnego identyfikatora.',
         ],
       },
       {

@@ -13,6 +13,7 @@ const NAV = [
   { href: '/admin/produits', label: 'Produits' },
   { href: '/admin/categories', label: 'Catégories' },
   { href: '/admin/clients', label: 'Clients' },
+  { href: '/admin/publicites', label: 'Publicités' },
   { href: '/admin/livraison', label: 'Livraison' },
   { href: '/admin/banque', label: 'Coordonnées bancaires' },
   { href: '/admin/mentions-legales', label: 'Mentions légales' },

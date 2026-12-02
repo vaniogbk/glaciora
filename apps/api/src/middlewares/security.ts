@@ -90,3 +90,8 @@ export const checkoutLimiter = limiter(60 * 60 * 1000, 60, 'Trop de commandes en
 /** Suivi de commande par référence (sans compte) : freine la recherche de références au hasard. */
 export const trackingLimiter = limiter(15 * 60 * 1000, 60, 'Trop de recherches de commande, réessayez dans quelques minutes.');
 export const uploadLimiter = limiter(60 * 60 * 1000, 20, "Trop d'envois de fichiers, réessayez plus tard.");
+/**
+ * Visites venues des publicités : une par page ouverte avec utm_source. Freine le gonflement artificiel des chiffres, en
+ * restant assez large pour les adresses IP partagées des réseaux mobiles (CGNAT) pendant une campagne.
+ */
+export const visitLimiter = limiter(15 * 60 * 1000, 300, 'Trop de visites enregistrées, réessayez plus tard.');

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { BRAND } from '@glaciora/shared/contact';
+import { CampaignVisitBeacon } from '@/components/CampaignVisitBeacon';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { PromoStrip } from '@/components/promo/PromoStrip';
@@ -76,6 +77,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <JsonLd data={organization} />
         {/* Core Web Vitals des vrais visiteurs (Vercel Speed Insights : sans cookie, actif seulement en production Vercel). */}
         <SpeedInsights />
+        {/* Visites venues des publicités (utm_source dans l'adresse) : comptage anonyme, sans cookie. */}
+        <CampaignVisitBeacon />
       </body>
     </html>
   );

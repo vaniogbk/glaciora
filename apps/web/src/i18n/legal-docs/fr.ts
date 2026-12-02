@@ -2,7 +2,7 @@ import type { LegalDocs } from './types';
 
 const fr: LegalDocs = {
   terms: {
-    version: 'Version en vigueur au 24 novembre 2026',
+    version: 'Version en vigueur au 2 décembre 2026',
     intro: [
       'Les présentes conditions générales de vente (les « Conditions ») s’appliquent à toute commande passée sur le site {site} (la « Boutique »), exploité sous la marque {brand}.',
     ],
@@ -143,6 +143,7 @@ const fr: LegalDocs = {
         list: [
           'Suivi de commande : la boutique ne crée pas de compte client ; la référence saisie sur la page « Suivre ma commande » sert uniquement à afficher l’état de la commande, sans nom, adresse ni montant.',
           'Commande : nom, adresse e-mail, téléphone, adresse de livraison, articles commandés, montants, modes de livraison et de paiement, référence de commande et historique de suivi.',
+          'Question facultative « Comment nous avez-vous connus ? » : la réponse choisie lors de la commande (par exemple Facebook ou la recommandation d’un proche), seulement si vous y répondez.',
           'Paiement par virement : la preuve de virement que vous déposez (reçu PDF ou image), qui peut faire apparaître le nom du titulaire et des éléments du compte bancaire.',
           'Paiement par carte : la carte est saisie chez Mollie ; nous recevons seulement le résultat du paiement et une référence de transaction, jamais le numéro de la carte.',
           'Échanges avec le service client : messages envoyés par e-mail ou par WhatsApp et leur contenu.',
@@ -156,6 +157,7 @@ const fr: LegalDocs = {
           'Tenir la comptabilité et conserver les pièces justificatives : respect d’une obligation légale (article 6, paragraphe 1, point c)).',
           'Sécuriser le site et son administration (limitation des tentatives de connexion, prévention de la fraude et des fausses preuves de paiement), constater et défendre nos droits : intérêt légitime (article 6, paragraphe 1, point f)).',
           'Répondre à vos messages : mesures précontractuelles ou exécution du contrat lorsque le message concerne une commande, intérêt légitime dans les autres cas.',
+          'Savoir quels canaux et quelles publicités amènent des visites et des commandes (réponse facultative « Comment nous avez-vous connus ? », comptage anonyme des visites venues de nos publicités) : intérêt légitime (article 6, paragraphe 1, point f)).',
         ],
         after: [
           'Nous n’envoyons ni lettre d’information ni publicité par e-mail, et nous ne vendons ni ne louons vos données. Les données signalées comme obligatoires sont nécessaires pour conclure le contrat ; sans elles, la commande ne peut pas être traitée.',
@@ -214,6 +216,7 @@ const fr: LegalDocs = {
         ],
         after: [
           'Pendant la commande, les informations saisies sont gardées dans le stockage de session du navigateur, effacé à la fermeture de l’onglet ou une fois la commande passée. La vitesse d’affichage des pages est mesurée de façon anonyme par Vercel Speed Insights, sans cookie.',
+          'Lorsque vous arrivez sur le site par l’une de nos publicités, l’adresse de la page indique cette publicité (paramètres utm_*) : la visite est comptée de façon anonyme, par jour et par publicité, sans cookie, sans adresse IP et sans aucun identifiant.',
         ],
       },
       {

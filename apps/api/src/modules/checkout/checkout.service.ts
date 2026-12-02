@@ -140,6 +140,7 @@ export function orderFields(req: Request, data: CheckoutInput, { items, view, qu
     totalCents,
     shippingRateName: quote.name,
     customerNote: data.customerNote || null,
+    heardFrom: data.heardFrom ?? null,
     items: {
       create: items.map((item) => ({
         variantId: item.variantId,

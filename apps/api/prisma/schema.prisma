@@ -37,6 +37,17 @@ enum ProductStatus {
   ARCHIVED
 }
 
+/// Réponse à « Comment nous avez-vous connus ? » (HEARD_FROM, shared/marketing.ts).
+enum HeardFrom {
+  FACEBOOK
+  INSTAGRAM
+  TIKTOK
+  GOOGLE
+  RECOMMENDATION
+  RETURNING
+  OTHER
+}
+
 enum OrderStatus {
   PENDING_PAYMENT_VERIFICATION
   PAID
@@ -352,6 +363,8 @@ model Order {
   trackingNumber   String?
   trackingUrl      String?
   customerNote     String?
+  /// Réponse facultative « Comment nous avez-vous connus ? » (suivi des publicités sans cookie).
+  heardFrom        HeardFrom?
   adminNote        String?
   /// Empreinte du jeton d'accès invité à la page de confirmation / dépôt du justificatif.
   accessTokenHash  String?
@@ -547,6 +560,21 @@ model BankAccount {
 
 // Mentions légales : identité de l'éditeur (vendeur) et de l'hébergeur, une seule ligne (id « main »).
 // Saisie par le propriétaire de la boutique dans l'admin ; un champ vide s'affiche « À compléter » sur le site.
+/// Visites arrivées par une publicité (utm_* de l'adresse), comptées par jour (heure de Varsovie) : ni cookie,
+/// ni identifiant, ni adresse IP. Valeurs normalisées par normalizeUtm (shared/marketing.ts) ; "" = paramètre absent.
+model CampaignVisit {
+  day      DateTime @db.Date
+  source   String
+  medium   String   @default("")
+  campaign String   @default("")
+  /// Page d'arrivée, langue comprise (ex. /de/campagne/noel).
+  path     String
+  count    Int      @default(0)
+
+  @@id([day, source, medium, campaign, path])
+  @@index([day])
+}
+
 model LegalNotice {
   id                  String   @id @default("main")
   companyName         String?

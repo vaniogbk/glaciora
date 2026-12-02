@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, ty
 import { BRAND } from '@glaciora/shared/contact';
 // Validation (Zod, ~100 Ko) chargée après l'affichage de la page, pas au premier rendu : la page de commande s'ouvre plus vite sur mobile.
 const loadSchemas = () => import('@glaciora/shared/schemas');
+import type { HeardFrom } from '@glaciora/shared/marketing';
 import { PROOF_MIME_TYPES } from '@glaciora/shared/upload';
 import { useCart } from '@/components/providers/CartProvider';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -132,6 +133,8 @@ export default function CheckoutPage() {
   const [files, setFiles] = useState<File[]>([]);
   const [stepError, setStepError] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
+  /** « Comment nous avez-vous connus ? » : facultatif, envoyé seulement s'il est renseigné. */
+  const [heardFrom, setHeardFrom] = useState<HeardFrom | ''>('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [globalError, setGlobalError] = useState('');
   const [proofRejection, setProofRejection] = useState<ProofRejection | null>(null);
@@ -338,7 +341,7 @@ export default function CheckoutPage() {
       await payByCard();
       return;
     }
-    const data = { email, shippingAddress: address, shippingRateId: rateId, paymentMethod: 'BANK_TRANSFER' as const, acceptTerms, locale };
+    const data = { email, shippingAddress: address, shippingRateId: rateId, paymentMethod: 'BANK_TRANSFER' as const, acceptTerms, locale, ...(heardFrom && { heardFrom }) };
     const { checkoutSchema } = await loadSchemas();
     const parsed = checkoutSchema.safeParse(data);
     const next: Record<string, string> = {};
@@ -395,7 +398,7 @@ export default function CheckoutPage() {
    * restent en place jusqu'à la confirmation du paiement (page /commande/carte), pour pouvoir réessayer après un refus.
    */
   async function payByCard() {
-    const data = { email, shippingAddress: address, shippingRateId: rateId, paymentMethod: 'CARD' as const, acceptTerms, locale };
+    const data = { email, shippingAddress: address, shippingRateId: rateId, paymentMethod: 'CARD' as const, acceptTerms, locale, ...(heardFrom && { heardFrom }) };
     const { checkoutSchema } = await loadSchemas();
     const parsed = checkoutSchema.safeParse(data);
     const next: Record<string, string> = {};
@@ -731,6 +734,20 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 )}
+
+                <div>
+                  <label htmlFor="connu-par" className="field-label">
+                    {t.heardFromLabel}
+                  </label>
+                  <select id="connu-par" name="heardFrom" value={heardFrom} onChange={(e) => setHeardFrom(e.target.value as HeardFrom | '')} className="field-input w-full sm:w-auto" data-testid="heard-from">
+                    <option value="">{t.heardFromNone}</option>
+                    {(Object.keys(t.heardFromOptions) as HeardFrom[]).map((key) => (
+                      <option key={key} value={key}>
+                        {t.heardFromOptions[key]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
                 <label className="flex items-start gap-2 text-sm">
                   <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="mt-1 h-4 w-4 accent-deep" aria-invalid={Boolean(err('acceptTerms'))} />

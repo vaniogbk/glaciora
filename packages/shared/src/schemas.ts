@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { MAX_QUANTITY_PER_LINE } from './cart';
 import { SITE_LOCALES } from './locales';
+import { HEARD_FROM } from './marketing';
 
 /** Langue de la page d'où vient la demande : e-mails et liens envoyés au client dans cette langue. */
 const localeSchema = z.enum(SITE_LOCALES).optional();
@@ -46,6 +47,8 @@ export const checkoutSchema = z.object({
   shippingRateId: z.string().min(1, 'Choisissez un mode de livraison').max(64),
   paymentMethod: z.enum(['BANK_TRANSFER', 'CARD']),
   customerNote: optionalText(500),
+  /** Réponse facultative « Comment nous avez-vous connus ? » (suivi des publicités sans cookie). */
+  heardFrom: z.enum(HEARD_FROM).optional(),
   acceptTerms: z.literal(true, { error: 'Vous devez accepter les conditions de vente' }),
   locale: localeSchema,
 });
