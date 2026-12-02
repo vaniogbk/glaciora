@@ -114,7 +114,9 @@ describe('commandes', () => {
     const parsed = checkoutSchema.parse(valid);
     expect(parsed.email).toBe('client@example.com');
     expect(parsed.shippingAddress.countryCode).toBe('FR');
-    expect(checkoutSchema.safeParse({ ...valid, paymentMethod: 'CARD' }).success).toBe(false);
+    // Carte (Mollie) acceptée depuis l'ajout du paiement par carte ; tout autre moyen est refusé.
+    expect(checkoutSchema.safeParse({ ...valid, paymentMethod: 'CARD' }).success).toBe(true);
+    expect(checkoutSchema.safeParse({ ...valid, paymentMethod: 'CASH' }).success).toBe(false);
     expect(checkoutSchema.safeParse({ ...valid, acceptTerms: false }).success).toBe(false);
   });
 });
