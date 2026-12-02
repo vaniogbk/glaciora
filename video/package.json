@@ -4,10 +4,12 @@
   "description": "Vidéos publicitaires GLACIORA (Reels / TikTok) : Remotion, plans Pexels, produits et prix réels du site. Hors des workspaces du site.",
   "scripts": {
     "data": "node scripts/data.mjs",
+    "cover:data": "node scripts/cover-data.mjs",
     "voice": "node --env-file=.env scripts/voice.mjs",
     "voice:check": "node --env-file=.env scripts/check-azure.mjs",
     "studio": "remotion studio src/index.ts",
-    "render": "node scripts/render.mjs"
+    "render": "node scripts/render.mjs",
+    "covers": "node scripts/render-covers.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.541",

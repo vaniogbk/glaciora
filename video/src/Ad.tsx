@@ -2,18 +2,27 @@ import React from 'react';
 import { AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import data from './data/products.json';
 import { FONT } from './fonts';
-import { T, type Copy, type Lang } from './i18n';
+import { T, TRACK, type Copy, type Lang } from './i18n';
 
 // Charte GLACIORA (apps/web/src/theme/tokens.ts).
 const C = { marine: '#0A1A2F', glacier: '#14A3F2', deep: '#0A6FAD', frost: '#A9DEFB', snow: '#E8EEF4', white: '#FFFFFF' };
 
-// Montage (images) — 30 s. Zone sûre Reels/TikTok : textes entre y≈250 et y≈1480, marge droite ≥ 140 px.
-const S = { intro: 0, question: 60, ski: 120, hockey: 165, brands: 210, products: 255, trust: 615, cta: 765 };
-const PRODUCT_LEN = 60;
-export const DURATION = 900;
-
 type Product = (typeof data.products)[number];
 const PRODUCTS: Product[] = data.products;
+
+// Montage (images) — environ 33 s. Zone sûre Reels/TikTok : textes entre y≈250 et y≈1480, marge droite ≥ 140 px.
+// Noël : accroche « Noël 2026 · La neige est là. », puis le titre de la page de campagne (2,5 s pour le lire).
+const QUESTION_LEN = 75;
+const PRODUCT_LEN = 54;
+const PRODUCTS_LEN = PRODUCTS.length * PRODUCT_LEN;
+const S = (() => {
+  const question = 60;
+  const ski = question + QUESTION_LEN;
+  const products = ski + 135;
+  const trust = products + PRODUCTS_LEN;
+  return { intro: 0, question, ski, hockey: ski + 45, brands: ski + 90, products, trust, cta: trust + 150 };
+})();
+export const DURATION = S.cta + 135;
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const easeOut = Easing.out(Easing.cubic);
@@ -149,7 +158,26 @@ const Intro: React.FC<{ t: Copy }> = ({ t }) => {
       <Shade />
       <TextVeil y="50%" strength={0.55} />
       <AbsoluteFill style={{ padding: '0 70px', justifyContent: 'center', ...exit }}>
-        <Img src={staticFile('brand/logo-horizontal-slogan-sombre.svg')} style={{ width: 420, opacity: logo, marginBottom: 70, transform: `translateY(${(1 - logo) * 20}px)` }} />
+        <Img src={staticFile('brand/logo-horizontal-slogan-sombre.svg')} style={{ width: 420, opacity: logo, marginBottom: 56, transform: `translateY(${(1 - logo) * 20}px)` }} />
+        <div
+          style={{
+            alignSelf: 'flex-start',
+            border: `3px solid ${C.glacier}`,
+            background: 'rgba(20,163,242,0.28)',
+            color: C.white,
+            borderRadius: 999,
+            padding: '8px 28px',
+            fontWeight: 800,
+            fontSize: 34,
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            marginBottom: 34,
+            opacity: logo,
+            transform: `translateY(${(1 - logo) * 20}px)`,
+          }}
+        >
+          {t.noel.eyebrow}
+        </div>
         <Reveal delay={4}>
           <div style={{ ...headline, fontSize: size }}>{t.hook[0]}</div>
         </Reveal>
@@ -162,20 +190,23 @@ const Intro: React.FC<{ t: Copy }> = ({ t }) => {
   );
 };
 
+/** Titre de la page de campagne (« Des cadeaux pour la neige / et pour la glace. ») : peut passer sur plusieurs lignes. */
 const Question: React.FC<{ t: Copy }> = ({ t }) => {
   const f = useCurrentFrame();
-  const size = Math.min(fit(t.question[0], 900, 150, 0.74), fit(t.question[1], 880, 150, 0.74));
-  const box = interpolate(f, [8, 20], [0, 1], { ...clamp, easing: easeOut });
-  const exit = useExit(52, 60);
+  const words = `${t.noel.title} ${t.noel.accent}`.split(' ');
+  const longest = words.reduce((a, b) => (b.length > a.length ? b : a));
+  const size = Math.min(112, fit(longest, 860, 200, 0.76));
+  const box = interpolate(f, [10, 22], [0, 1], { ...clamp, easing: easeOut });
+  const exit = useExit(QUESTION_LEN - 8, QUESTION_LEN);
   return (
-    <AbsoluteFill style={{ padding: '0 70px', justifyContent: 'center', alignItems: 'flex-start', ...exit }}>
+    <AbsoluteFill style={{ padding: '0 150px 0 70px', justifyContent: 'center', alignItems: 'flex-start', ...exit }}>
       <Reveal delay={2}>
-        <div style={{ ...headline, fontSize: size }}>{t.question[0]}</div>
+        <div style={{ ...headline, fontSize: size, lineHeight: 1.06 }}>{t.noel.title}</div>
       </Reveal>
-      <div style={{ position: 'relative', marginTop: 14 }}>
+      <div style={{ position: 'relative', marginTop: 18 }}>
         <div style={{ position: 'absolute', inset: '-6px -24px', background: C.glacier, transform: `scaleX(${box})`, transformOrigin: 'left', borderRadius: 10 }} />
-        <Reveal delay={12}>
-          <div style={{ ...headline, fontSize: size, position: 'relative' }}>{t.question[1]}</div>
+        <Reveal delay={14}>
+          <div style={{ ...headline, fontSize: size, lineHeight: 1.06, position: 'relative' }}>{t.noel.accent}</div>
         </Reveal>
       </div>
     </AbsoluteFill>
@@ -246,7 +277,7 @@ const BrandsTitle: React.FC<{ t: Copy }> = ({ t }) => {
   );
 };
 
-const ProductSlide: React.FC<{ p: Product; i: number; t: Copy }> = ({ p, i, t }) => {
+const ProductSlide: React.FC<{ p: Product; i: number; t: Copy; lang: Lang }> = ({ p, i, t, lang }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame: f, fps, config: { damping: 16, mass: 0.8, stiffness: 120 } });
@@ -259,7 +290,13 @@ const ProductSlide: React.FC<{ p: Product; i: number; t: Copy }> = ({ p, i, t })
     const s = spring({ frame: f - d, fps, config: { damping: 18, stiffness: 150 } });
     return { opacity: s * (1 - leave), transform: `translateY(${(1 - s) * 50}px)` };
   };
-  const nameSize = fit(p.name, 960, 74, 0.6);
+  // Nom traduit comme sur le site (« Hero Insulated (Herrenjacke) ») : modèle en grand, type d'article en dessous.
+  const full = (p.names as Partial<Record<Lang, string>>)[lang] ?? p.name;
+  const parts = full.match(/^(.*?)\s*\((.+)\)$/);
+  const model = parts ? parts[1] : full;
+  const kind = parts ? parts[2].charAt(0).toUpperCase() + parts[2].slice(1) : '';
+  const nameSize = fit(model, 940, 84, 0.6);
+  const brandSize = fit(p.brand, 640, 40, 0.86);
   const bgWord = p.brand.toUpperCase();
   return (
     <AbsoluteFill>
@@ -311,16 +348,18 @@ const ProductSlide: React.FC<{ p: Product; i: number; t: Copy }> = ({ p, i, t })
         />
       </div>
       {/* Textes */}
-      <div style={{ position: 'absolute', top: 1150, left: 70, right: 70 }}>
+      <div style={{ position: 'absolute', top: 1136, left: 70, right: 70 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, ...text(6) }}>
           <div style={{ border: `3px solid ${C.glacier}`, color: C.glacier, borderRadius: 999, padding: '6px 22px', fontWeight: 800, fontSize: 28, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
             {t.sport[p.sport as 'SKI' | 'HOCKEY']}
           </div>
-          <div style={{ color: C.frost, fontWeight: 700, fontSize: 40, letterSpacing: '0.22em', textTransform: 'uppercase' }}>{p.brand}</div>
+          <div style={{ color: C.frost, fontWeight: 700, fontSize: brandSize, letterSpacing: '0.22em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{p.brand}</div>
         </div>
-        <div style={{ color: C.white, fontWeight: 800, fontSize: nameSize, lineHeight: 1.05, marginTop: 18, letterSpacing: '-0.01em', ...text(10) }}>{p.name}</div>
-        <div style={{ marginTop: 30, ...text(16) }}>
+        <div style={{ color: C.white, fontWeight: 800, fontSize: nameSize, lineHeight: 1.05, marginTop: 16, letterSpacing: '-0.01em', ...text(10) }}>{model}</div>
+        {kind && <div style={{ color: C.frost, fontWeight: 600, fontSize: fit(kind, 940, 42, 0.52), marginTop: 8, ...text(12) }}>{kind}</div>}
+        <div style={{ marginTop: 24, ...text(16) }}>
           <span style={{ display: 'inline-block', background: C.white, color: C.marine, fontWeight: 900, fontSize: 80, padding: '10px 34px', borderRadius: 22, letterSpacing: '-0.02em' }}>
+            {p.hasPriceRange && <span style={{ fontSize: 38, fontWeight: 700, letterSpacing: 0, marginRight: 16 }}>{t.from}</span>}
             {price(p.priceFromCents, t.locale)}
           </span>
         </div>
@@ -333,18 +372,18 @@ const ProductSlide: React.FC<{ p: Product; i: number; t: Copy }> = ({ p, i, t })
   );
 };
 
-const Products: React.FC<{ t: Copy }> = ({ t }) => {
+const Products: React.FC<{ t: Copy; lang: Lang }> = ({ t, lang }) => {
   const f = useCurrentFrame();
   const firstHockey = PRODUCTS.findIndex((p) => p.sport === 'HOCKEY');
   const switchAt = firstHockey < 0 ? Infinity : firstHockey * PRODUCT_LEN;
   return (
     <AbsoluteFill>
       <Sequence durationInFrames={switchAt === Infinity ? undefined : switchAt}>
-        <Clip name="ski-forest" dur={switchAt === Infinity ? 360 : switchAt} rate={0.7} punch={0} drift={0.06} filter="blur(22px) brightness(0.42) saturate(0.9)" />
+        <Clip name="ski-forest" dur={switchAt === Infinity ? PRODUCTS_LEN : switchAt} rate={0.7} punch={0} drift={0.06} filter="blur(22px) brightness(0.42) saturate(0.9)" />
       </Sequence>
       {switchAt !== Infinity && (
         <Sequence from={switchAt}>
-          <Clip name="hockey-goal" dur={360 - switchAt} punch={0} drift={0.06} filter="blur(22px) brightness(0.42) saturate(0.9)" />
+          <Clip name="hockey-goal" dur={PRODUCTS_LEN - switchAt} punch={0} drift={0.06} filter="blur(22px) brightness(0.42) saturate(0.9)" />
         </Sequence>
       )}
       <AbsoluteFill style={{ background: 'radial-gradient(120% 70% at 50% 35%, rgba(20,163,242,0.22) 0%, rgba(10,26,47,0.55) 60%, rgba(10,26,47,0.9) 100%)' }} />
@@ -358,7 +397,7 @@ const Products: React.FC<{ t: Copy }> = ({ t }) => {
       </div>
       {PRODUCTS.map((p, i) => (
         <Sequence key={p.slug} from={i * PRODUCT_LEN} durationInFrames={PRODUCT_LEN}>
-          <ProductSlide p={p} i={i} t={t} />
+          <ProductSlide p={p} i={i} t={t} lang={lang} />
         </Sequence>
       ))}
       <Snow count={30} opacity={0.5} />
@@ -366,7 +405,7 @@ const Products: React.FC<{ t: Copy }> = ({ t }) => {
   );
 };
 
-const Icon: React.FC<{ kind: 'truck' | 'chat' | 'bank' }> = ({ kind }) => (
+const Icon: React.FC<{ kind: 'truck' | 'chat' | 'card' | 'track' }> = ({ kind }) => (
   <svg viewBox="0 0 64 64" width={72} height={72} fill="none" stroke={C.white} strokeWidth={4.5} strokeLinejoin="round" strokeLinecap="round">
     {kind === 'truck' && (
       <>
@@ -382,19 +421,30 @@ const Icon: React.FC<{ kind: 'truck' | 'chat' | 'bank' }> = ({ kind }) => (
         <path d="M21 27h.5M32 27h.5M43 27h.5" strokeWidth={7} />
       </>
     )}
-    {kind === 'bank' && (
+    {kind === 'card' && (
       <>
-        <path d="M6 24 32 10l26 14z" />
-        <path d="M14 30v16M26 30v16M38 30v16M50 30v16M6 52h52" />
+        <rect x="6" y="14" width="52" height="36" rx="6" />
+        <path d="M6 25h52" strokeWidth={7} />
+        <path d="M14 40h14" />
+      </>
+    )}
+    {kind === 'track' && (
+      <>
+        <circle cx="12" cy="32" r="5" fill={C.glacier} />
+        <circle cx="32" cy="32" r="5" fill={C.glacier} />
+        <path d="M17 32h10M37 32h10" />
+        <path d="m45 24 9 8-9 8" />
       </>
     )}
   </svg>
 );
 
-const Trust: React.FC<{ t: Copy }> = ({ t }) => {
+/** track : 3e ligne de la version « sans paiement » (suivi de commande au lieu du paiement). */
+const Trust: React.FC<{ t: Copy; track?: string }> = ({ t, track }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const icons = ['truck', 'chat', 'bank'] as const;
+  const lines = track ? [t.trust[0], t.trust[1], track] : t.trust;
+  const icons = ['truck', 'chat', track ? 'track' : 'card'] as const;
   const exit = useExit(140, 150);
   return (
     <AbsoluteFill>
@@ -402,7 +452,7 @@ const Trust: React.FC<{ t: Copy }> = ({ t }) => {
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,26,47,0.55) 0%, rgba(10,26,47,0.78) 45%, rgba(10,26,47,0.92) 100%)' }} />
       <AbsoluteFill style={{ justifyContent: 'center', padding: '0 80px', gap: 56, ...exit }}>
         <Img src={staticFile('brand/logo-horizontal-slogan-sombre.svg')} style={{ width: 360, marginBottom: 40, opacity: interpolate(f, [0, 12], [0, 1], clamp) }} />
-        {t.trust.map((line, i) => {
+        {lines.map((line, i) => {
           const s = spring({ frame: f - 6 - i * 12, fps, config: { damping: 15, stiffness: 140 } });
           return (
             <div key={line} style={{ display: 'flex', alignItems: 'center', gap: 36, opacity: s, transform: `translateX(${(1 - s) * -140}px)` }}>
@@ -422,7 +472,7 @@ const Trust: React.FC<{ t: Copy }> = ({ t }) => {
               >
                 <Icon kind={icons[i]} />
               </div>
-              <div style={{ color: C.white, fontWeight: 800, fontSize: 54, lineHeight: 1.12, maxWidth: 680 }}>{line}</div>
+              <div style={{ color: C.white, fontWeight: 800, fontSize: 54, lineHeight: 1.12, maxWidth: 680, whiteSpace: 'pre-line' }}>{line.replace(' · ', '\n')}</div>
             </div>
           );
         })}
@@ -450,7 +500,7 @@ const Cta: React.FC<{ t: Copy }> = ({ t }) => {
           src={staticFile('brand/logo-vertical-blanc.svg')}
           style={{ width: 820, clipPath: `inset(${reveal}% 0 0 0)`, transform: `scale(${0.9 + logo * 0.1}) translateY(${(1 - logo) * 40}px)` }}
         />
-        <div style={{ marginTop: 90, color: C.frost, fontWeight: 600, fontSize: 44, letterSpacing: '0.04em', opacity: pill, transform: `translateY(${(1 - pill) * 30}px)` }}>{t.cta}</div>
+        <div style={{ marginTop: 90, color: C.frost, fontWeight: 600, fontSize: 44, letterSpacing: '0.04em', opacity: pill, transform: `translateY(${(1 - pill) * 30}px)` }}>{t.noel.gifts}</div>
         <div
           style={{
             position: 'relative',
@@ -488,7 +538,7 @@ const Cta: React.FC<{ t: Copy }> = ({ t }) => {
 
 /* ------------------------------------------------------------------ Montage */
 
-export const Ad: React.FC<{ lang: Lang }> = ({ lang }) => {
+export const Ad: React.FC<{ lang: Lang; noPayment?: boolean }> = ({ lang, noPayment }) => {
   const t = T[lang];
   return (
     <AbsoluteFill style={{ backgroundColor: C.marine, fontFamily: FONT }}>
@@ -497,11 +547,11 @@ export const Ad: React.FC<{ lang: Lang }> = ({ lang }) => {
         <Snow count={50} opacity={0.8} />
       </Sequence>
 
-      <Sequence from={S.question} durationInFrames={30}>
-        <Clip name="ski-spray" dur={30} punch={0.18} />
+      <Sequence from={S.question} durationInFrames={37}>
+        <Clip name="ski-spray" dur={37} punch={0.18} />
       </Sequence>
-      <Sequence from={S.question + 30} durationInFrames={30}>
-        <Clip name="hockey-pov" dur={30} from={90} punch={0.16} />
+      <Sequence from={S.question + 37} durationInFrames={QUESTION_LEN - 37}>
+        <Clip name="hockey-pov" dur={QUESTION_LEN - 37} from={90} punch={0.16} />
       </Sequence>
       <Sequence from={S.question} durationInFrames={S.ski - S.question}>
         <Shade />
@@ -527,19 +577,19 @@ export const Ad: React.FC<{ lang: Lang }> = ({ lang }) => {
       </Sequence>
 
       <Sequence from={S.products} durationInFrames={S.trust - S.products}>
-        <Products t={t} />
+        <Products t={t} lang={lang} />
       </Sequence>
 
       <Sequence from={S.trust} durationInFrames={S.cta - S.trust}>
-        <Trust t={t} />
+        <Trust t={t} track={noPayment ? TRACK[lang] : undefined} />
       </Sequence>
 
       <Sequence from={S.cta} durationInFrames={DURATION - S.cta}>
         <Cta t={t} />
       </Sequence>
 
-      {[S.question, S.question + 30, S.ski, S.hockey, S.brands, S.products, S.trust, S.cta].map((at) => (
-        <Flash key={at} at={at} max={at === S.products || at === S.question + 30 ? 0.45 : 0.75} />
+      {[S.question, S.question + 37, S.ski, S.hockey, S.brands, S.products, S.trust, S.cta].map((at) => (
+        <Flash key={at} at={at} max={at === S.products || at === S.question + 37 ? 0.45 : 0.75} />
       ))}
     </AbsoluteFill>
   );
