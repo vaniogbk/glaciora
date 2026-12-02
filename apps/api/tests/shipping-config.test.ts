@@ -29,4 +29,14 @@ describe('frais de livraison (envoi depuis la Pologne)', () => {
     for (const code of opened) expect(eu.countries).toContain(code);
     expect(sql).not.toMatch(/DELETE|priceCents/);
   });
+
+  it('la migration ouvre la Géorgie, seule dans sa zone, au tarif relevé dans le fichier', () => {
+    const sql = read('prisma/migrations/20261202120000_shipping_georgia/migration.sql');
+    const zone = config.zones.find((z) => z.name === 'Géorgie')!;
+    expect(zone.countries).toEqual(['GE']);
+    const poczta = zone.rates.find((r) => r.name === 'Poczta Polska')!;
+    expect(sql).toContain(`'Poczta Polska', ${poczta.priceCents},`);
+    expect(sql).toContain(`SELECT 'GE', 'Géorgie', true`);
+    expect(sql).not.toMatch(/DELETE|UPDATE "ShippingRate"/);
+  });
 });

@@ -14,6 +14,7 @@ const ZONES: Record<string, string[]> = {
   France: ['FR', 'MC'],
   'Union européenne': ['DE', 'AT', 'BE', 'BG', 'CY', 'HR', 'DK', 'ES', 'EE', 'FI', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'CZ', 'RO', 'SK', 'SI', 'SE'],
   'Europe hors UE': ['CH', 'NO', 'IS', 'LI', 'GB'],
+  Géorgie: ['GE'],
 };
 
 async function main() {

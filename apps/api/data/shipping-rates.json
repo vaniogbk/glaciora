@@ -92,6 +92,21 @@
           "source": "https://www.laposte.fr/colissimo-en-ligne/tarifs"
         }
       ]
+    },
+    {
+      "name": "Géorgie",
+      "countries": [
+        "GE"
+      ],
+      "rates": [
+        {
+          "name": "Poczta Polska",
+          "priceCents": 3989,
+          "freeAboveCents": null,
+          "source": "https://www.laposte.fr/colissimo-en-ligne/tarifs",
+          "note": "Relevé le 2026-12-02 : grille Colissimo International 2026, 5 kg, comme la Norvège et l'Islande. La Géorgie est dans la même zone tarifaire Colissimo que la Norvège et le Maroc (zone 4 : https://www.colissimo.entreprise.laposte.fr/en/destination-ge, destination-no, destination-ma), c'est-à-dire la zone B de la grille grand public (Europe de l'Est hors UE, Norvège, Maghreb)."
+        }
+      ]
     }
   ]
 }

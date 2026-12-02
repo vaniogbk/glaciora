@@ -1,4 +1,4 @@
-/** Pays européens connus de la boutique. L'activation et les tarifs se gèrent dans l'admin. */
+/** Pays connus de la boutique (Europe, et la Géorgie depuis le 2026-12-02). L'activation et les tarifs se gèrent dans l'admin. */
 export const EUROPEAN_COUNTRIES: ReadonlyArray<{ code: string; name: string }> = [
   { code: 'FR', name: 'France' },
   { code: 'DE', name: 'Allemagne' },
@@ -33,6 +33,7 @@ export const EUROPEAN_COUNTRIES: ReadonlyArray<{ code: string; name: string }> =
   { code: 'LI', name: 'Liechtenstein' },
   { code: 'GB', name: 'Royaume-Uni' },
   { code: 'MC', name: 'Monaco' },
+  { code: 'GE', name: 'Géorgie' },
 ];
 
 /** Pays mis en avant dans l'identité graphique : activés par défaut au premier seed. */
