@@ -548,6 +548,27 @@ const pl: Messages = {
     privacyNoticeLink: 'polityką prywatności',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Pomysły na prezenty świąteczne: narty i hokej na lodzie',
+      metaDescription: 'Pomysły na prezenty na Boże Narodzenie dla narciarzy i hokeistów: tanie akcesoria, narty, łyżwy, kaski i ochraniacze najlepszych marek z dostawą w całej Europie.',
+      eyebrow: 'Boże Narodzenie 2026',
+      title: 'Prezenty na śnieg',
+      titleAccent: 'i na lód.',
+      text: 'Dla narciarza, hokeisty lub dziecka, które dopiero zaczyna: pomysły na prezenty w każdej cenie, od czołowych marek narciarskich i hokejowych.',
+      ctaGifts: 'Zobacz pomysły na prezenty',
+      ctaCatalogue: 'Cały katalog',
+      sections: {
+        under50: { eyebrow: 'Niskie ceny', title: 'Do {max}', link: 'Wszystko do {max}' },
+        from50to150: { eyebrow: 'Trafione prezenty', title: 'Od {min} do {max}', link: 'Wszystko od {min} do {max}' },
+        ski: { eyebrow: 'Narciarstwo', title: 'Dla narciarzy', link: 'Wszystko do narciarstwa' },
+        hockey: { eyebrow: 'Hokej na lodzie', title: 'Dla hokeistów', link: 'Wszystko do hokeja' },
+      },
+      helpEyebrow: 'Masz wątpliwości?',
+      helpTitle: 'Nie znasz rozmiaru?',
+      helpText: 'Rozmiar buta, długość nart, rozmiar łyżew lub kasku: napisz do nas przed zamówieniem, pomożemy wybrać właściwy prezent.',
+    },
+  },
 };
 
 export default pl;

@@ -548,6 +548,27 @@ const nb: Messages = {
     privacyNoticeLink: 'personvernerklæring',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Julegaveideer: ski og ishockey',
+      metaDescription: 'Julegaveideer til skiløpere og hockeyspillere: rimelig tilbehør, ski, skøyter, hjelmer og beskyttelse fra toppmerker, med levering i hele Europa.',
+      eyebrow: 'Jul 2026',
+      title: 'Gaver til snøen',
+      titleAccent: 'og til isen.',
+      text: 'Til en skiløper, en hockeyspiller eller et barn som akkurat har begynt: gaveideer for ethvert budsjett, fra de ledende ski- og hockeymerkene.',
+      ctaGifts: 'Se gaveideene',
+      ctaCatalogue: 'Hele katalogen',
+      sections: {
+        under50: { eyebrow: 'Lave priser', title: 'Opptil {max}', link: 'Alt opptil {max}' },
+        from50to150: { eyebrow: 'Smarte gaver', title: '{min}–{max}', link: 'Alt fra {min} til {max}' },
+        ski: { eyebrow: 'Alpint', title: 'Til skiløpere', link: 'Alt til ski' },
+        hockey: { eyebrow: 'Ishockey', title: 'Til hockeyspillere', link: 'Alt til ishockey' },
+      },
+      helpEyebrow: 'Usikker?',
+      helpTitle: 'Usikker på størrelsen?',
+      helpText: 'Skostørrelse, skilengde, størrelse på skøyter eller hjelm: skriv til oss før du bestiller, så hjelper vi deg å velge riktig gave.',
+    },
+  },
 };
 
 export default nb;

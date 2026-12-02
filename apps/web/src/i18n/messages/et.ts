@@ -548,6 +548,27 @@ const et: Messages = {
     privacyNoticeLink: 'privaatsuspoliitikas',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Jõulukingituste ideed: suusatamine ja jäähoki',
+      metaDescription: 'Jõulukingituste ideed suusatajatele ja hokimängijatele: soodsad tarvikud, suusad, uisud, kiivrid ja kaitsmed tippbrändidelt, tarnega üle Euroopa.',
+      eyebrow: 'Jõulud 2026',
+      title: 'Kingitused lumele',
+      titleAccent: 'ja jääle.',
+      text: 'Suusatajale, hokimängijale või lapsele, kes alles alustab: kingiideed iga eelarve jaoks juhtivatelt suusa- ja hokibrändidelt.',
+      ctaGifts: 'Vaata kingiideid',
+      ctaCatalogue: 'Kogu kataloog',
+      sections: {
+        under50: { eyebrow: 'Soodsad hinnad', title: 'Kuni {max}', link: 'Kõik kuni {max}' },
+        from50to150: { eyebrow: 'Nutikad kingid', title: '{min} kuni {max}', link: 'Kõik {min} kuni {max}' },
+        ski: { eyebrow: 'Suusatamine', title: 'Suusatajatele', link: 'Kõik suusatamiseks' },
+        hockey: { eyebrow: 'Jäähoki', title: 'Hokimängijatele', link: 'Kõik hokiks' },
+      },
+      helpEyebrow: 'Kahtlete?',
+      helpTitle: 'Pole suuruses kindel?',
+      helpText: 'Jalanõu suurus, suuskade pikkus, uiskude või kiivri suurus: kirjutage meile enne tellimist ja aitame valida õige kingituse.',
+    },
+  },
 };
 
 export default et;

@@ -548,6 +548,27 @@ const en: Messages = {
     privacyNoticeLink: 'privacy policy',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Christmas gift ideas: skiing and ice hockey',
+      metaDescription: 'Christmas gift ideas for skiers and hockey players: low-priced accessories, skis, skates, helmets and protection from the top brands, delivered across Europe.',
+      eyebrow: 'Christmas 2026',
+      title: 'Gifts for the snow',
+      titleAccent: 'and for the ice.',
+      text: 'For a skier, a hockey player or a child just starting out: gift ideas at every price, from the leading ski and hockey brands.',
+      ctaGifts: 'See the gift ideas',
+      ctaCatalogue: 'Full catalogue',
+      sections: {
+        under50: { eyebrow: 'Small prices', title: 'Up to {max}', link: 'Everything up to {max}' },
+        from50to150: { eyebrow: 'Smart gifts', title: 'From {min} to {max}', link: 'Everything from {min} to {max}' },
+        ski: { eyebrow: 'Ski', title: 'For skiers', link: 'All ski' },
+        hockey: { eyebrow: 'Ice hockey', title: 'For hockey players', link: 'All hockey' },
+      },
+      helpEyebrow: 'Not sure?',
+      helpTitle: 'Unsure about the size?',
+      helpText: 'Shoe size, ski length, skate or helmet size: write to us before ordering and we will help you choose the right gift.',
+    },
+  },
 };
 
 export default en;

@@ -548,6 +548,27 @@ const nl: Messages = {
     privacyNoticeLink: 'privacybeleid',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Kerstcadeau-ideeën: skiën en ijshockey',
+      metaDescription: 'Kerstcadeau-ideeën voor skiërs en ijshockeyers: voordelige accessoires, ski’s, schaatsen, helmen en bescherming van topmerken, geleverd in heel Europa.',
+      eyebrow: 'Kerst 2026',
+      title: 'Cadeaus voor de sneeuw',
+      titleAccent: 'en voor het ijs.',
+      text: 'Voor een skiër, een ijshockeyer of een kind dat net begint: cadeau-ideeën voor elk budget, van de grote ski- en hockeymerken.',
+      ctaGifts: 'Bekijk de cadeau-ideeën',
+      ctaCatalogue: 'Volledige catalogus',
+      sections: {
+        under50: { eyebrow: 'Kleine prijzen', title: 'Tot {max}', link: 'Alles tot {max}' },
+        from50to150: { eyebrow: 'Slimme cadeaus', title: 'Van {min} tot {max}', link: 'Alles van {min} tot {max}' },
+        ski: { eyebrow: 'Skiën', title: 'Voor skiërs', link: 'Alles voor skiën' },
+        hockey: { eyebrow: 'IJshockey', title: 'Voor ijshockeyers', link: 'Alles voor ijshockey' },
+      },
+      helpEyebrow: 'Twijfelt u?',
+      helpTitle: 'Niet zeker van de maat?',
+      helpText: 'Schoenmaat, skilengte, maat van schaatsen of helm: schrijf ons vóór uw bestelling, dan helpen we u het juiste cadeau te kiezen.',
+    },
+  },
 };
 
 export default nl;

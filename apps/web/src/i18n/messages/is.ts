@@ -548,6 +548,27 @@ const is: Messages = {
     privacyNoticeLink: 'persónuverndarstefnu okkar',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Hugmyndir að jólagjöfum: skíði og íshokkí',
+      metaDescription: 'Hugmyndir að jólagjöfum fyrir skíðafólk og íshokkíleikmenn: hagstæðir fylgihlutir, skíði, skautar, hjálmar og hlífar frá fremstu merkjunum, sent um alla Evrópu.',
+      eyebrow: 'Jól 2026',
+      title: 'Gjafir fyrir snjóinn',
+      titleAccent: 'og ísinn.',
+      text: 'Fyrir skíðafólk, íshokkíleikmenn eða börn sem eru að byrja: gjafahugmyndir fyrir öll fjárráð, frá fremstu skíða- og íshokkímerkjunum.',
+      ctaGifts: 'Skoða gjafahugmyndir',
+      ctaCatalogue: 'Allur vörulistinn',
+      sections: {
+        under50: { eyebrow: 'Lágt verð', title: 'Allt að {max}', link: 'Sjá allt að {max}' },
+        from50to150: { eyebrow: 'Snjallar gjafir', title: '{min}–{max}', link: 'Sjá allt frá {min} til {max}' },
+        ski: { eyebrow: 'Skíði', title: 'Fyrir skíðafólk', link: 'Allt fyrir skíði' },
+        hockey: { eyebrow: 'Íshokkí', title: 'Fyrir íshokkíleikmenn', link: 'Allt fyrir íshokkí' },
+      },
+      helpEyebrow: 'Í vafa?',
+      helpTitle: 'Óviss um stærðina?',
+      helpText: 'Skóstærð, lengd skíða, stærð skauta eða hjálms: skrifaðu okkur áður en þú pantar og við hjálpum þér að velja réttu gjöfina.',
+    },
+  },
 };
 
 export default is;

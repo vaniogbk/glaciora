@@ -548,6 +548,27 @@ const pt: Messages = {
     privacyNoticeLink: 'política de privacidade',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Ideias de presentes de Natal: esqui e hóquei no gelo',
+      metaDescription: 'Ideias de presentes de Natal para esquiadores e jogadores de hóquei: acessórios a preços acessíveis, esquis, patins, capacetes e proteções das grandes marcas, com entrega em toda a Europa.',
+      eyebrow: 'Natal 2026',
+      title: 'Presentes para a neve',
+      titleAccent: 'e para o gelo.',
+      text: 'Para um esquiador, um jogador de hóquei ou uma criança que está a começar: ideias de presentes para todos os orçamentos, das grandes marcas de esqui e hóquei.',
+      ctaGifts: 'Ver as ideias de presentes',
+      ctaCatalogue: 'Todo o catálogo',
+      sections: {
+        under50: { eyebrow: 'Preços pequenos', title: 'Até {max}', link: 'Tudo até {max}' },
+        from50to150: { eyebrow: 'Presentes certeiros', title: 'De {min} a {max}', link: 'Tudo de {min} a {max}' },
+        ski: { eyebrow: 'Esqui', title: 'Para esquiadores', link: 'Todo o esqui' },
+        hockey: { eyebrow: 'Hóquei no gelo', title: 'Para jogadores de hóquei', link: 'Todo o hóquei' },
+      },
+      helpEyebrow: 'Dúvidas?',
+      helpTitle: 'Não tem a certeza do tamanho?',
+      helpText: 'Número de calçado, comprimento dos esquis, tamanho dos patins ou do capacete: escreva-nos antes de encomendar e ajudamos a escolher o presente certo.',
+    },
+  },
 };
 
 export default pt;

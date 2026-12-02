@@ -548,6 +548,27 @@ const fi: Messages = {
     privacyNoticeLink: 'tietosuojaselosteessamme',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Joululahjaideoita: laskettelu ja jääkiekko',
+      metaDescription: 'Joululahjaideoita laskettelijoille ja jääkiekkoilijoille: edullisia tarvikkeita, suksia, luistimia, kypäriä ja suojia huippumerkeiltä, toimitus koko Eurooppaan.',
+      eyebrow: 'Joulu 2026',
+      title: 'Lahjoja lumelle',
+      titleAccent: 'ja jäälle.',
+      text: 'Laskettelijalle, jääkiekkoilijalle tai lapselle, joka vasta aloittaa: lahjaideoita joka budjettiin johtavilta laskettelu- ja jääkiekkomerkeiltä.',
+      ctaGifts: 'Katso lahjaideat',
+      ctaCatalogue: 'Koko valikoima',
+      sections: {
+        under50: { eyebrow: 'Edulliset', title: 'Enintään {max}', link: 'Kaikki enintään {max}' },
+        from50to150: { eyebrow: 'Fiksut lahjat', title: '{min}–{max}', link: 'Kaikki {min}–{max}' },
+        ski: { eyebrow: 'Laskettelu', title: 'Laskettelijoille', link: 'Kaikki lasketteluun' },
+        hockey: { eyebrow: 'Jääkiekko', title: 'Jääkiekkoilijoille', link: 'Kaikki jääkiekkoon' },
+      },
+      helpEyebrow: 'Epäröitkö?',
+      helpTitle: 'Etkö ole varma koosta?',
+      helpText: 'Kengänkoko, suksien pituus, luistimien tai kypärän koko: kirjoita meille ennen tilausta, niin autamme valitsemaan oikean lahjan.',
+    },
+  },
 };
 
 export default fi;

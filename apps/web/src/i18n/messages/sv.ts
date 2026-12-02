@@ -548,6 +548,27 @@ const sv: Messages = {
     privacyNoticeLink: 'integritetspolicy',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Julklappstips: skidor och ishockey',
+      metaDescription: 'Julklappstips för skidåkare och hockeyspelare: prisvärda tillbehör, skidor, skridskor, hjälmar och skydd från toppmärken, med leverans i hela Europa.',
+      eyebrow: 'Jul 2026',
+      title: 'Julklappar för snön',
+      titleAccent: 'och för isen.',
+      text: 'För en skidåkare, en hockeyspelare eller ett barn som precis har börjat: julklappstips för alla budgetar, från de ledande skid- och hockeymärkena.',
+      ctaGifts: 'Se julklappstipsen',
+      ctaCatalogue: 'Hela katalogen',
+      sections: {
+        under50: { eyebrow: 'Låga priser', title: 'Upp till {max}', link: 'Allt upp till {max}' },
+        from50to150: { eyebrow: 'Smarta julklappar', title: '{min}–{max}', link: 'Allt från {min} till {max}' },
+        ski: { eyebrow: 'Skidåkning', title: 'För skidåkare', link: 'Allt för skidåkning' },
+        hockey: { eyebrow: 'Ishockey', title: 'För hockeyspelare', link: 'Allt för ishockey' },
+      },
+      helpEyebrow: 'Osäker?',
+      helpTitle: 'Osäker på storleken?',
+      helpText: 'Skostorlek, skidlängd, storlek på skridskor eller hjälm: skriv till oss innan du beställer, så hjälper vi dig att välja rätt julklapp.',
+    },
+  },
 };
 
 export default sv;

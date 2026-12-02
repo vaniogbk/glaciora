@@ -548,6 +548,27 @@ const es: Messages = {
     privacyNoticeLink: 'política de privacidad',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Ideas de regalo de Navidad: esquí y hockey sobre hielo',
+      metaDescription: 'Ideas de regalo de Navidad para esquiadores y jugadores de hockey: accesorios a buen precio, esquís, patines, cascos y protecciones de las grandes marcas, con envío a toda Europa.',
+      eyebrow: 'Navidad 2026',
+      title: 'Regalos para la nieve',
+      titleAccent: 'y para el hielo.',
+      text: 'Para un esquiador, un jugador de hockey o un niño que empieza: ideas de regalo para todos los bolsillos, de las grandes marcas de esquí y hockey.',
+      ctaGifts: 'Ver las ideas de regalo',
+      ctaCatalogue: 'Todo el catálogo',
+      sections: {
+        under50: { eyebrow: 'Pequeños precios', title: 'Hasta {max}', link: 'Todo hasta {max}' },
+        from50to150: { eyebrow: 'Regalos acertados', title: 'De {min} a {max}', link: 'Todo de {min} a {max}' },
+        ski: { eyebrow: 'Esquí', title: 'Para esquiadores', link: 'Todo el esquí' },
+        hockey: { eyebrow: 'Hockey sobre hielo', title: 'Para jugadores de hockey', link: 'Todo el hockey' },
+      },
+      helpEyebrow: '¿Dudas?',
+      helpTitle: '¿No sabes qué talla?',
+      helpText: 'Número de calzado, longitud de esquí, talla de patín o de casco: escríbenos antes de pedir y te ayudamos a elegir el regalo adecuado.',
+    },
+  },
 };
 
 export default es;

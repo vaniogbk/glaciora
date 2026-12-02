@@ -548,6 +548,27 @@ const de: Messages = {
     privacyNoticeLink: 'Datenschutzerklärung',
     privacyNoticeAfter: ' beschrieben.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Geschenkideen zu Weihnachten: Ski und Eishockey',
+      metaDescription: 'Geschenkideen zu Weihnachten für Skifahrer und Eishockeyspieler: günstiges Zubehör, Ski, Schlittschuhe, Helme und Protektoren der großen Marken, Lieferung in ganz Europa.',
+      eyebrow: 'Weihnachten 2026',
+      title: 'Geschenke für den Schnee',
+      titleAccent: 'und fürs Eis.',
+      text: 'Für Skifahrer, Eishockeyspieler oder Kinder, die gerade anfangen: Geschenkideen für jedes Budget, von den großen Ski- und Hockeymarken.',
+      ctaGifts: 'Geschenkideen ansehen',
+      ctaCatalogue: 'Gesamter Katalog',
+      sections: {
+        under50: { eyebrow: 'Kleine Preise', title: 'Bis {max}', link: 'Alles bis {max}' },
+        from50to150: { eyebrow: 'Clevere Geschenke', title: '{min} bis {max}', link: 'Alles von {min} bis {max}' },
+        ski: { eyebrow: 'Ski', title: 'Für Skifahrer', link: 'Alles zum Skifahren' },
+        hockey: { eyebrow: 'Eishockey', title: 'Für Eishockeyspieler', link: 'Alles für Eishockey' },
+      },
+      helpEyebrow: 'Unsicher?',
+      helpTitle: 'Größe nicht sicher?',
+      helpText: 'Schuhgröße, Skilänge, Schlittschuh- oder Helmgröße: Schreiben Sie uns vor der Bestellung, wir helfen Ihnen, das richtige Geschenk zu wählen.',
+    },
+  },
 };
 
 export default de;

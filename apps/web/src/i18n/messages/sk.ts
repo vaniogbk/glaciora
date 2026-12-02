@@ -548,6 +548,27 @@ const sk: Messages = {
     privacyNoticeLink: 'zásady ochrany osobných údajov',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Tipy na vianočné darčeky: lyžovanie a ľadový hokej',
+      metaDescription: 'Tipy na vianočné darčeky pre lyžiarov a hokejistov: lacné doplnky, lyže, korčule, prilby a chrániče popredných značiek s doručením po celej Európe.',
+      eyebrow: 'Vianoce 2026',
+      title: 'Darčeky na sneh',
+      titleAccent: 'aj na ľad.',
+      text: 'Pre lyžiara, hokejistu alebo dieťa, ktoré len začína: tipy na darčeky v každej cenovej kategórii od popredných lyžiarskych a hokejových značiek.',
+      ctaGifts: 'Pozrieť tipy na darčeky',
+      ctaCatalogue: 'Celý katalóg',
+      sections: {
+        under50: { eyebrow: 'Nízke ceny', title: 'Do {max}', link: 'Všetko do {max}' },
+        from50to150: { eyebrow: 'Šikovné darčeky', title: 'Od {min} do {max}', link: 'Všetko od {min} do {max}' },
+        ski: { eyebrow: 'Lyžovanie', title: 'Pre lyžiarov', link: 'Všetko na lyžovanie' },
+        hockey: { eyebrow: 'Ľadový hokej', title: 'Pre hokejistov', link: 'Všetko na hokej' },
+      },
+      helpEyebrow: 'Nie ste si istí?',
+      helpTitle: 'Neviete, akú veľkosť?',
+      helpText: 'Veľkosť topánok, dĺžka lyží, veľkosť korčúľ alebo prilby: napíšte nám pred objednaním a pomôžeme vám vybrať správny darček.',
+    },
+  },
 };
 
 export default sk;

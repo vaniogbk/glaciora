@@ -641,6 +641,27 @@ const fr = {
     privacyNoticeLink: 'politique de confidentialité',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Idées cadeaux de Noël : ski et hockey sur glace',
+      metaDescription: 'Idées cadeaux de Noël pour skieurs et hockeyeurs : accessoires à petits prix, skis, patins, casques et protections des grandes marques, livrés en Europe.',
+      eyebrow: 'Noël 2026',
+      title: 'Des cadeaux pour la neige',
+      titleAccent: 'et pour la glace.',
+      text: 'Pour un skieur, un hockeyeur ou un enfant qui débute : des idées cadeaux à tous les prix, parmi les grandes marques du ski et du hockey.',
+      ctaGifts: 'Voir les idées cadeaux',
+      ctaCatalogue: 'Tout le catalogue',
+      sections: {
+        under50: { eyebrow: 'Petits prix', title: 'Jusqu’à {max}', link: 'Tout jusqu’à {max}' },
+        from50to150: { eyebrow: 'Cadeaux malins', title: 'De {min} à {max}', link: 'Tout de {min} à {max}' },
+        ski: { eyebrow: 'Ski', title: 'Pour les skieurs', link: 'Tout le ski' },
+        hockey: { eyebrow: 'Hockey sur glace', title: 'Pour les hockeyeurs', link: 'Tout le hockey' },
+      },
+      helpEyebrow: 'Un doute ?',
+      helpTitle: 'Pas sûr de la taille ?',
+      helpText: 'Pointure, longueur de ski, taille de patin ou de casque : écrivez-nous avant de commander, nous vous aidons à choisir le bon cadeau.',
+    },
+  },
 };
 
 export type Messages = typeof fr;

@@ -549,6 +549,27 @@ const hr: Messages = {
     privacyNoticeLink: 'pravilima privatnosti',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Ideje za božićne poklone: skijanje i hokej na ledu',
+      metaDescription: 'Ideje za božićne poklone za skijaše i hokejaše: povoljni dodaci, skije, klizaljke, kacige i štitnici vodećih marki, uz dostavu po cijeloj Europi.',
+      eyebrow: 'Božić 2026',
+      title: 'Pokloni za snijeg',
+      titleAccent: 'i za led.',
+      text: 'Za skijaša, hokejaša ili dijete koje tek počinje: ideje za poklone za svaki budžet, od vodećih skijaških i hokejaških marki.',
+      ctaGifts: 'Pogledajte ideje za poklone',
+      ctaCatalogue: 'Cijeli katalog',
+      sections: {
+        under50: { eyebrow: 'Niske cijene', title: 'Do {max}', link: 'Sve do {max}' },
+        from50to150: { eyebrow: 'Pametni pokloni', title: 'Od {min} do {max}', link: 'Sve od {min} do {max}' },
+        ski: { eyebrow: 'Skijanje', title: 'Za skijaše', link: 'Sve za skijanje' },
+        hockey: { eyebrow: 'Hokej na ledu', title: 'Za hokejaše', link: 'Sve za hokej' },
+      },
+      helpEyebrow: 'Niste sigurni?',
+      helpTitle: 'Ne znate veličinu?',
+      helpText: 'Veličina obuće, duljina skija, veličina klizaljki ili kacige: pišite nam prije narudžbe i pomoći ćemo vam odabrati pravi poklon.',
+    },
+  },
 };
 
 export default hr;

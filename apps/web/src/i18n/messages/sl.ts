@@ -548,6 +548,27 @@ const sl: Messages = {
     privacyNoticeLink: 'politiki zasebnosti',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Ideje za božična darila: smučanje in hokej na ledu',
+      metaDescription: 'Ideje za božična darila za smučarje in hokejiste: ugodni dodatki, smuči, drsalke, čelade in ščitniki vodilnih znamk z dostavo po vsej Evropi.',
+      eyebrow: 'Božič 2026',
+      title: 'Darila za sneg',
+      titleAccent: 'in za led.',
+      text: 'Za smučarja, hokejista ali otroka, ki šele začenja: ideje za darila za vsak proračun, od vodilnih smučarskih in hokejskih znamk.',
+      ctaGifts: 'Oglejte si ideje za darila',
+      ctaCatalogue: 'Celoten katalog',
+      sections: {
+        under50: { eyebrow: 'Nizke cene', title: 'Do {max}', link: 'Vse do {max}' },
+        from50to150: { eyebrow: 'Pametna darila', title: 'Od {min} do {max}', link: 'Vse od {min} do {max}' },
+        ski: { eyebrow: 'Smučanje', title: 'Za smučarje', link: 'Vse za smučanje' },
+        hockey: { eyebrow: 'Hokej na ledu', title: 'Za hokejiste', link: 'Vse za hokej' },
+      },
+      helpEyebrow: 'Ste v dvomih?',
+      helpTitle: 'Niste prepričani o velikosti?',
+      helpText: 'Velikost čevljev, dolžina smuči, velikost drsalk ali čelade: pišite nam pred naročilom in pomagali vam bomo izbrati pravo darilo.',
+    },
+  },
 };
 
 export default sl;

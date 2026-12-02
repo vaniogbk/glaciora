@@ -548,6 +548,27 @@ const lt: Messages = {
     privacyNoticeLink: 'privatumo politikoje',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Kalėdinių dovanų idėjos: slidinėjimas ir ledo ritulys',
+      metaDescription: 'Kalėdinių dovanų idėjos slidininkams ir ledo ritulininkams: pigūs aksesuarai, slidės, pačiūžos, šalmai ir apsaugos iš geriausių prekių ženklų, pristatymas visoje Europoje.',
+      eyebrow: 'Kalėdos 2026',
+      title: 'Dovanos sniegui',
+      titleAccent: 'ir ledui.',
+      text: 'Slidininkui, ledo ritulininkui ar vaikui, kuris tik pradeda: dovanų idėjos bet kokiam biudžetui iš pirmaujančių slidinėjimo ir ledo ritulio prekių ženklų.',
+      ctaGifts: 'Žiūrėti dovanų idėjas',
+      ctaCatalogue: 'Visas katalogas',
+      sections: {
+        under50: { eyebrow: 'Mažos kainos', title: 'Iki {max}', link: 'Viskas iki {max}' },
+        from50to150: { eyebrow: 'Protingos dovanos', title: 'Nuo {min} iki {max}', link: 'Viskas nuo {min} iki {max}' },
+        ski: { eyebrow: 'Slidinėjimas', title: 'Slidininkams', link: 'Viskas slidinėjimui' },
+        hockey: { eyebrow: 'Ledo ritulys', title: 'Ledo ritulininkams', link: 'Viskas ledo ritului' },
+      },
+      helpEyebrow: 'Abejojate?',
+      helpTitle: 'Nežinote dydžio?',
+      helpText: 'Batų dydis, slidžių ilgis, pačiūžų ar šalmo dydis: parašykite mums prieš užsakydami ir padėsime išsirinkti tinkamą dovaną.',
+    },
+  },
 };
 
 export default lt;

@@ -548,6 +548,27 @@ const cs: Messages = {
     privacyNoticeLink: 'zásady ochrany osobních údajů',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Tipy na vánoční dárky: lyžování a lední hokej',
+      metaDescription: 'Tipy na vánoční dárky pro lyžaře a hokejisty: levné doplňky, lyže, brusle, helmy a chrániče předních značek s doručením po celé Evropě.',
+      eyebrow: 'Vánoce 2026',
+      title: 'Dárky na sníh',
+      titleAccent: 'i na led.',
+      text: 'Pro lyžaře, hokejistu nebo dítě, které teprve začíná: tipy na dárky v každé cenové kategorii od předních lyžařských a hokejových značek.',
+      ctaGifts: 'Zobrazit tipy na dárky',
+      ctaCatalogue: 'Celý katalog',
+      sections: {
+        under50: { eyebrow: 'Nízké ceny', title: 'Do {max}', link: 'Vše do {max}' },
+        from50to150: { eyebrow: 'Chytré dárky', title: 'Od {min} do {max}', link: 'Vše od {min} do {max}' },
+        ski: { eyebrow: 'Lyžování', title: 'Pro lyžaře', link: 'Vše na lyžování' },
+        hockey: { eyebrow: 'Lední hokej', title: 'Pro hokejisty', link: 'Vše na hokej' },
+      },
+      helpEyebrow: 'Nejste si jisti?',
+      helpTitle: 'Nevíte, jakou velikost?',
+      helpText: 'Velikost bot, délka lyží, velikost bruslí nebo helmy: napište nám před objednáním a pomůžeme vám vybrat správný dárek.',
+    },
+  },
 };
 
 export default cs;

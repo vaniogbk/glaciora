@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { DEFAULT_LOCALE, LOCALES, localizePath } from '@/i18n/config';
+import { liveCampaigns } from '@/lib/campaigns';
 import { getPacks, getSitemapEntries } from '@/lib/server-api';
 import { absoluteUrl } from '@/lib/site';
 
@@ -14,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/', changeFrequency: 'daily', priority: 1 },
     { path: '/catalogue', changeFrequency: 'daily', priority: 0.9 },
     ...['hommes', 'femmes', 'enfants'].map((slug) => ({ path: `/rayon/${slug}`, changeFrequency: 'daily' as const, priority: 0.9 })),
+    // Pages de campagne en cours seulement (une campagne terminée redirige vers le catalogue).
+    ...liveCampaigns().map((c) => ({ path: `/campagne/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.8 })),
     { path: '/mentions-legales', changeFrequency: 'weekly', priority: 0.2 },
     { path: '/conditions-de-vente', changeFrequency: 'weekly', priority: 0.2 },
     { path: '/confidentialite', changeFrequency: 'weekly', priority: 0.2 },

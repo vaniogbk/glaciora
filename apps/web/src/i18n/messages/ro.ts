@@ -549,6 +549,27 @@ const ro: Messages = {
     privacyNoticeLink: 'politica noastră de confidențialitate',
     privacyNoticeAfter: '.',
   },
+  campaigns: {
+    noel: {
+      metaTitle: 'Idei de cadouri de Crăciun: schi și hochei pe gheață',
+      metaDescription: 'Idei de cadouri de Crăciun pentru schiori și jucători de hochei: accesorii la prețuri mici, schiuri, patine, căști și protecții de la mărcile de top, cu livrare în toată Europa.',
+      eyebrow: 'Crăciun 2026',
+      title: 'Cadouri pentru zăpadă',
+      titleAccent: 'și pentru gheață.',
+      text: 'Pentru un schior, un jucător de hochei sau un copil la început de drum: idei de cadouri pentru orice buget, de la mărcile de top de schi și hochei.',
+      ctaGifts: 'Vezi ideile de cadouri',
+      ctaCatalogue: 'Tot catalogul',
+      sections: {
+        under50: { eyebrow: 'Prețuri mici', title: 'Până la {max}', link: 'Tot până la {max}' },
+        from50to150: { eyebrow: 'Cadouri inspirate', title: 'Între {min} și {max}', link: 'Tot între {min} și {max}' },
+        ski: { eyebrow: 'Schi', title: 'Pentru schiori', link: 'Tot pentru schi' },
+        hockey: { eyebrow: 'Hochei pe gheață', title: 'Pentru jucătorii de hochei', link: 'Tot pentru hochei' },
+      },
+      helpEyebrow: 'Ai dubii?',
+      helpTitle: 'Nu știi ce mărime?',
+      helpText: 'Mărimea la încălțăminte, lungimea schiurilor, mărimea patinelor sau a căștii: scrie-ne înainte de comandă și te ajutăm să alegi cadoul potrivit.',
+    },
+  },
 };
 
 export default ro;

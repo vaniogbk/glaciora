@@ -15,6 +15,7 @@ const PUBLIC_PAGES = [
   '/categorie/skis-all-mountain-freeride',
   '/categorie/protections-hockey',
   '/recherche?q=casque',
+  '/campagne/noel', // après la campagne : redirection vers le catalogue, vérifié de la même façon
   '/produit/zag-slap-98',
   '/produit/volkl-shine-76-vmotion-10-gw',
   '/produit/salomon-s-pro-supra-boa-100-gw',
