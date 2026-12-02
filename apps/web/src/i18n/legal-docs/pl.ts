@@ -2,7 +2,7 @@ import type { LegalDocs } from './types';
 
 const pl: LegalDocs = {
   terms: {
-    version: 'Wersja obowiązująca od 2 grudnia 2026 r.',
+    version: 'Wersja obowiązująca od 24 listopada 2026 r.',
     intro: [
       'Niniejsze ogólne warunki sprzedaży („Warunki”) mają zastosowanie do każdego zamówienia złożonego w serwisie {site} („Sklep”), prowadzonym pod marką {brand}.',
     ],
@@ -126,7 +126,7 @@ const pl: LegalDocs = {
   },
 
   privacy: {
-    version: 'Wersja obowiązująca od 24 listopada 2026 r.',
+    version: 'Wersja obowiązująca od 2 grudnia 2026 r.',
     intro: [
       'Niniejsza polityka wyjaśnia, jakie dane osobowe są przetwarzane, gdy korzystasz z serwisu {site} i robisz zakupy w sklepie {brand}, w jakim celu, jak długo i komu są udostępniane, a także jakie prawa przysługują Ci na podstawie ogólnego rozporządzenia o ochronie danych (RODO).',
     ],

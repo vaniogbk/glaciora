@@ -2,7 +2,7 @@ import type { LegalDocs } from './types';
 
 const en: LegalDocs = {
   terms: {
-    version: 'Version in force as of 2 December 2026',
+    version: 'Version in force as of 24 November 2026',
     intro: [
       'These general terms and conditions of sale (the “Terms”) apply to every order placed on the website {site} (the “Shop”), operated under the brand {brand}.',
     ],
@@ -126,7 +126,7 @@ const en: LegalDocs = {
   },
 
   privacy: {
-    version: 'Version in force as of 24 November 2026',
+    version: 'Version in force as of 2 December 2026',
     intro: [
       'This policy explains which personal data are processed when you use the website {site} and buy from the {brand} shop, for what purpose, for how long and with whom they are shared, as well as your rights under the General Data Protection Regulation (GDPR).',
     ],

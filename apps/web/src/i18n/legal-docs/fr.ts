@@ -2,7 +2,7 @@ import type { LegalDocs } from './types';
 
 const fr: LegalDocs = {
   terms: {
-    version: 'Version en vigueur au 2 décembre 2026',
+    version: 'Version en vigueur au 24 novembre 2026',
     intro: [
       'Les présentes conditions générales de vente (les « Conditions ») s’appliquent à toute commande passée sur le site {site} (la « Boutique »), exploité sous la marque {brand}.',
     ],
@@ -126,7 +126,7 @@ const fr: LegalDocs = {
   },
 
   privacy: {
-    version: 'Version en vigueur au 24 novembre 2026',
+    version: 'Version en vigueur au 2 décembre 2026',
     intro: [
       'Cette politique explique quelles données personnelles sont traitées lorsque vous utilisez le site {site} et achetez sur la boutique {brand}, dans quel but, pendant combien de temps et avec qui elles sont partagées, ainsi que les droits dont vous disposez au titre du règlement général sur la protection des données (RGPD).',
     ],
